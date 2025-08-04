@@ -1,0 +1,8 @@
+torch
+torchvision
+flask
+opencv-python
+numpy
+matplotlib
+lime
+pillow

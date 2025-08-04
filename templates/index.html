@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Lung Cancer Prediction</h2>
+        
+        <form id="uploadForm">
+            <input type="file" id="fileInput" required>
+            <button type="submit">Upload & Process</button>
+        </form>
+
+        <p id="predictedClassLabel" class="prediction-label"></p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="page1" style="display: none;">
+            <h3>Processing Complete!</h3>
+            <p class="prediction-result">Predicted Class: <span id="classLabel"></span></p>
+            <div class="image-container">
+                <img id="originalImageWithLabel" src="" alt="Original Image with Label">
+                <a id="downloadOriginalWithLabel" href="#" download class="download-btn">Download Image</a>
+            </div>
+            <button onclick="showPage(2)" class="nav-btn">Next Page</button>
+        </div>
+
+        <div id="page2" style="display: none;">
+            <div class="image-container">
+                <img id="limeImage" src="" alt="LIME Contribution">
+                <a id="downloadLIME" href="#" download class="download-btn">Download Image</a>
+            </div>
+            <button onclick="showPage(1)" class="nav-btn">Previous Page</button>
+            <button onclick="showPage(3)" class="nav-btn">Next Page</button>
+        </div>
+
+        <div id="page3" style="display: none;">
+            <div class="image-container">
+                <img id="gradcamImage" src="" alt="Grad-CAM Heatmap">
+                <a id="downloadGradCAM" href="#" download class="download-btn">Download Image</a>
+            </div>
+            <button onclick="showPage(2)" class="nav-btn">Previous Page</button>
+            <button onclick="showPage(4)" class="nav-btn">Next Page</button>
+        </div>
+
+        <div id="page4" style="display: none;">
+            <div class="image-container">
+                <img id="limeBarChart" src="" alt="LIME Feature Contributions">
+                <a id="downloadLIMEBarChart" href="#" download class="download-btn">Download Image</a>
+            </div>
+            <button onclick="showPage(3)" class="nav-btn">Previous Page</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageNumber) {
+            let pages = document.querySelectorAll("[id^=page]");
+            pages.forEach(page => page.style.display = "none");
+            document.getElementById("page" + pageNumber).style.display = "block";
+        }
+    </script>
+    <script src="{{ url_for('static', filename='Script.js') }}"></script>
+</body>
+</html>
